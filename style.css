@@ -1,22 +1,29 @@
 body {
   background: linear-gradient(
-  135deg, #241611, #120a08);
+  to bottom, #120a08, #3e2723, #8d6e63);
   min-height: 100vh;}
 
 H2{
   font-family: cursive;
+  font-size: 42px;
   Color:lightpink;
   }
 P{
   font-family: cursive;
+  font-size: 26px;
   color:lightblue}
 a{
   font-family: cursive;
+  font-size: 26px;
   Color:lightblue}
 img {
+  width: 100%;
+  max-width: 520px;
+  height: auto;
   border: 2px solid #d2b48c;
   border-radius: 12px}
 
 H2{
   font-family: cursive;
+  font-size: 42px;
   Color:lightpink}
