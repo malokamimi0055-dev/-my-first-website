@@ -57,4 +57,14 @@ img {
   margin-left: auto !important;
   margin-right: auto !important;
 }
+img {
+  filter: none !important;
+  backdrop-filter: none !important;
+  opacity: 1 !important;
+  image-rendering: auto !important;
+  width: 100% !important;
+  max-width: 320px !important;
+  height: auto !important;
+  border-radius: 14px !important;
+}
 
