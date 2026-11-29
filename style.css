@@ -31,3 +31,30 @@ H2{
   font-family: cursive;
   font-size: 42px;
   Color:lightpink}
+
+body {
+  text-align: center !important;
+  padding-left: 16px !important;
+  padding-right: 16px !important;
+}
+
+h1,
+h2,
+p,
+a {
+  text-align: center !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+  max-width: 90% !important;
+}
+
+a {
+  display: inline-block !important;
+}
+
+img {
+  display: block !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+
