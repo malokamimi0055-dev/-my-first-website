@@ -1,7 +1,6 @@
 (function () {
-  const emojis = ["🧸 ", "🌸", "🦋", "🍓", "🕯️", "🪞 ", "🌷"];
+  const emojis = ["🧸", "🌸", "🦋", "🍓", "🕯️", "🪞", "🌷"];
 
-  
   const style = document.createElement("style");
   style.textContent = `
     .emoji-layer {
@@ -14,31 +13,39 @@
 
     .floating-emoji {
       position: absolute;
-      font-size: 22px;
-      opacity: 0.72;
+      font-size: 24px;
+      opacity: 0.9;
       user-select: none;
-      animation: emojiBounceSway 3.4s ease-in-out infinite;
+      animation: emojiBounceSway 3s ease-in-out infinite;
       will-change: transform;
     }
 
     @keyframes emojiBounceSway {
       0%, 100% {
-        transform: translate3d(0, 0, 0) rotate(-6deg) scale(1);
+        transform: translate3d(0, 0, 0) rotate(-8deg) scale(1);
       }
       50% {
-        transform: translate3d(0, -12px, 0) rotate(8deg) scale(1.12);
+        transform: translate3d(0, -14px, 0) rotate(9deg) scale(1.15);
       }
     }
 
-    .img-float-active {
+    .img-float-box {
+      display: block;
+      width: fit-content;
+      max-width: 100%;
+      margin: 20px auto;
       position: relative;
       z-index: 1;
-      animation: imageFloatGentle 4.2s ease-in-out infinite;
-      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      animation: imageFloatGentle 3.8s ease-in-out infinite;
+    }
+
+    .img-float-box img {
+      margin: 0 auto !important;
+      transition: transform 0.25s ease, box-shadow 0.3s ease;
       cursor: pointer;
     }
 
-    .img-float-active:hover {
+    .img-float-box img:hover {
       transform: scale(1.04);
       box-shadow: 0 12px 28px rgba(230, 214, 250, 0.25);
     }
@@ -48,7 +55,7 @@
         transform: translateY(0px);
       }
       50% {
-        transform: translateY(-9px);
+        transform: translateY(-10px);
       }
     }
 
@@ -59,12 +66,13 @@
   `;
   document.head.appendChild(style);
 
-  
+  const oldLayer = document.querySelector(".emoji-layer");
+  if (oldLayer) oldLayer.remove();
+
   const layer = document.createElement("div");
   layer.className = "emoji-layer";
   layer.setAttribute("aria-hidden", "true");
 
-  // إحداثيات منظمة (نسب مئوية) موزعة حول الجوانب والزوايا بشكل متوازن
   const positions = [
     { top: "8%", left: "8%" },
     { top: "10%", left: "86%" },
@@ -87,16 +95,19 @@
     span.style.top = pos.top;
     span.style.left = pos.left;
     span.style.animationDelay = `${(idx * 0.28).toFixed(2)}s`;
-    span.style.animationDuration = `${(3 + (idx % 3) * 0.45).toFixed(2)}s`;
+    span.style.animationDuration = `${(2.8 + (idx % 3) * 0.4).toFixed(2)}s`;
     layer.appendChild(span);
   });
 
   document.body.prepend(layer);
 
-  
   const mainImg = document.querySelector("img");
-  if (mainImg) {
-    mainImg.classList.add("img-float-active");
+  if (mainImg && !mainImg.parentElement.classList.contains("img-float-box")) {
+    const box = document.createElement("div");
+    box.className = "img-float-box";
+    mainImg.parentNode.insertBefore(box, mainImg);
+    box.appendChild(mainImg);
+
     mainImg.addEventListener("click", () => {
       mainImg.style.transform = "scale(1.08) rotate(2deg)";
       setTimeout(() => {
