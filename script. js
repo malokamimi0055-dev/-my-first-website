@@ -1,5 +1,5 @@
 (function () {
-  const emojis = ["🧸 ", "🌸", "🦋", "🍓", "🪕 ", "🪞 ", "🌷"];
+  const emojis = ["🧸 ", "🌸", "🦋", "🍓", "🕯️", "🪞 ", "🌷"];
 
   
   const style = document.createElement("style");
