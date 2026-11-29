@@ -1,10 +1,11 @@
 body {
-  background: linear-gradient(135deg, #241611, #120a08);
+  background: linear-gradient(
+  135deg, #241611, #120a08);
   min-height: 100vh;}
 
 H2{
   font-family: cursive;
-  Color:lightpink
+  Color:lightpink;
   }
 P{
   font-family: cursive;
