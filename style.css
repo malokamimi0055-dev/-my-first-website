@@ -1,6 +1,6 @@
 body {
   background: linear-gradient(
-  to bottom, #120a08, #3e2723, #8d6e63);
+  to bottom, #0d0705, #1c110d, #2b1a14);
   min-height: 100vh;}
 
 H2{
@@ -18,7 +18,7 @@ a{
   Color:lightblue}
 img {
   width: 100%;
-  max-width: 520px;
+  max-width: 280px;
   height: auto;
   border: 2px solid #d2b48c;
   border-radius: 12px}
