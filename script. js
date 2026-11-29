@@ -9,7 +9,7 @@
       pointer-events: none;
       overflow: hidden;
       z-index: 0;
-    }
+}
 
     .floating-emoji {
       position: absolute;
