@@ -9,12 +9,12 @@
       pointer-events: none;
       overflow: hidden;
       z-index: 0;
-}
+    }
 
     .floating-emoji {
       position: absolute;
-      font-size: 24px;
-      opacity: 0.9;
+      font-size: 22px;
+      opacity: 0.92;
       user-select: none;
       animation: emojiBounceSway 3s ease-in-out infinite;
       will-change: transform;
@@ -25,7 +25,7 @@
         transform: translate3d(0, 0, 0) rotate(-8deg) scale(1);
       }
       50% {
-        transform: translate3d(0, -14px, 0) rotate(9deg) scale(1.15);
+        transform: translate3d(0, -12px, 0) rotate(9deg) scale(1.12);
       }
     }
 
@@ -47,7 +47,7 @@
 
     .img-float-box img:hover {
       transform: scale(1.04);
-      box-shadow: 0 12px 28px rgba(230, 214, 250, 0.25);
+      box-shadow: 0 12px 28px rgba(43, 20, 9, 0.3);
     }
 
     @keyframes imageFloatGentle {
@@ -73,19 +73,20 @@
   layer.className = "emoji-layer";
   layer.setAttribute("aria-hidden", "true");
 
+  // توزيع متوازن على حواف الشاشة فقط حتى لا يغطي الكتابة أو الصورة
   const positions = [
-    { top: "8%", left: "8%" },
-    { top: "10%", left: "86%" },
-    { top: "24%", left: "5%" },
-    { top: "26%", left: "90%" },
-    { top: "48%", left: "6%" },
-    { top: "50%", left: "89%" },
-    { top: "72%", left: "8%" },
-    { top: "74%", left: "86%" },
-    { top: "88%", left: "16%" },
-    { top: "88%", left: "80%" },
-    { top: "14%", left: "48%" },
-    { top: "92%", left: "48%" }
+    { top: "3%",  left: "4%" },
+    { top: "3%",  left: "90%" },
+    { top: "22%", left: "3%" },
+    { top: "22%", left: "91%" },
+    { top: "44%", left: "3%" },
+    { top: "44%", left: "91%" },
+    { top: "66%", left: "3%" },
+    { top: "66%", left: "91%" },
+    { top: "86%", left: "4%" },
+    { top: "86%", left: "90%" },
+    { top: "94%", left: "28%" },
+    { top: "94%", left: "68%" }
   ];
 
   positions.forEach((pos, idx) => {
